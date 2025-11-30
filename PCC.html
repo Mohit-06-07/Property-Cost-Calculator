@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Cost Calculator - Complete Guide for Home Buyers</title>
+    <meta name="description" content="Calculate total property costs including stamp duty, registration fees, and brokerage. Get EMI calculations and understand essential real estate terms.">
+   
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+   
+    <style>
+        :root {
+            --background: hsl(194, 71%, 86%);
+            --foreground: hsl(192, 100%, 18%);
+            --card: hsl(0, 0%, 100%);
+            --card-foreground: hsl(192, 100%, 18%);
+            --primary: hsl(192, 100%, 28%);
+            --primary-foreground: hsl(0, 0%, 100%);
+            --secondary: hsl(192, 100%, 44%);
+            --secondary-foreground: hsl(0, 0%, 100%);
+            --muted: hsl(194, 71%, 86%);
+            --muted-foreground: hsl(192, 50%, 35%);
+            --accent: hsl(44, 100%, 50%);
+            --accent-foreground: hsl(0, 0%, 0%);
+            --border: hsl(192, 50%, 70%);
+            --input: hsl(192, 50%, 90%);
+            --radius: 0.75rem;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--foreground);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+
+        .nav-btn:hover {
+            background-color: var(--muted);
+        }
+
+
+        .nav-btn.active {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            border-color: var(--primary);
+        }
+
+
+        .nav-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 200px);
+        }
+
+
+        .content-section {
+            display: none;
+        }
+
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 1rem;
+        }
+
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--muted-foreground);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+
+        /*  Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-foreground);
+        }
+
+
+        .feature-icon svg {
+            width: 30px;
+            height: 30px;
+        }
+
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--foreground);
+        }
+
+
+        .feature-card p {
+            color: var(--muted-foreground);
+        }
+
+
+        /* Card  */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+
+        .card-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--foreground);
+            margin-bottom: 0.5rem;
+        }
+
+
+        .card-description {
+            color: var(--muted-foreground);
+            font-size: 0.95rem;
+        }
+
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+
+        /* Form  */
+        .calculator-form {
+            margin-bottom: 2rem;
+        }
+
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--foreground);
+        }
+
+
+        .form-group input,
+        .form-group select {
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background-color: var(--input);
+            color: var(--foreground);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px hsla(192, 100%, 28%, 0.1);
+        }
+
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+
+        .btn-primary:hover {
+            background-color: hsl(192, 100%, 24%);
+        }
+
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--secondary-foreground);
+        }
+
+
+        .btn-secondary:hover {
+            background-color: hsl(192, 100%, 40%);
+        }
+
+
+        .btn-full {
+            width: 100%;
+        }
+
+
+        /* Calculated Price Display */
+        .calculated-price {
+            background: var(--muted);
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+
+        .calculated-price-label {
+            font-size: 0.9rem;
+            color: var(--muted-foreground);
+            margin-bottom: 0.25rem;
+        }
+
+
+        .calculated-price-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+
+        /* Results Container */
+        .results-container {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+
+        .results-container h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--foreground);
+        }
+
+
+        /* Table Styles */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+
+        .results-table th,
+        .results-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+
+        .results-table th {
+            background-color: var(--muted);
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+
+        .results-table tr:last-child td {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+
+        /* Chart Container */
+        .chart-container {
+            max-width: 500px;
+            margin: 2rem auto;
+        }
+
+
+        /* EMI Summary */
+        .emi-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+
+        .emi-card {
+            background: var(--muted);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+
+        .emi-label {
+            font-size: 0.9rem;
+            color: var(--muted-foreground);
+            margin-bottom: 0.5rem;
+        }
+
+
+        .emi-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+
+        /* Documents & Terms Grid */
+        .documents-grid,
+        .terms-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+
+        .document-item,
+        .term-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--muted);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+
+        .document-icon,
+        .term-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-foreground);
+        }
+
+
+        .document-icon svg,
+        .term-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+
+        .document-content,
+        .term-content {
+            flex: 1;
+        }
+
+
+        .document-title,
+        .term-title {
+            font-weight: 600;
+            color: var(--foreground);
+            margin-bottom: 0.25rem;
+        }
+
+
+        .document-description,
+        .term-description {
+            font-size: 0.9rem;
+            color: var(--muted-foreground);
+        }
+
+
+        /* Footer */
+        .footer {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 2rem 1rem;
+            text-align: center;
+            color: var(--muted-foreground);
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+
+            .nav-container {
+                padding: 0.75rem;
+            }
+
+
+            .nav-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .emi-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <button class="nav-btn active" data-section="home">
+                <i data-lucide="home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-section="calculator">
+                <i data-lucide="calculator"></i>
+                <span>Property Calculator</span>
+            </button>
+            <button class="nav-btn" data-section="emi">
+                <i data-lucide="credit-card"></i>
+                <span>EMI Calculator</span>
+            </button>
+            <button class="nav-btn" data-section="documents">
+                <i data-lucide="file-text"></i>
+                <span>Documents</span>
+            </button>
+            <button class="nav-btn" data-section="terms">
+                <i data-lucide="book-open"></i>
+                <span>Terms</span>
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home-section" class="content-section active">
+            <div class="hero">
+                <h1 class="hero-title">Property Cost Calculator</h1>
+                <p class="hero-description">
+                    Your comprehensive guide to understanding and calculating all costs involved in property purchase
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" data-navigate="calculator">
+                        <i data-lucide="calculator"></i>
+                        Calculate Property Cost
+                    </button>
+                    <button class="btn btn-secondary" data-navigate="emi">
+                        <i data-lucide="credit-card"></i>
+                        Calculate EMI
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="calculator"></i>
+                    </div>
+                    <h3>Property Calculator</h3>
+                    <p>Calculate total property cost including stamp duty, registration, and brokerage fees</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="credit-card"></i>
+                    </div>
+                    <h3>EMI Calculator</h3>
+                    <p>Plan your home loan with accurate monthly EMI calculations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <h3>Essential Documents</h3>
+                    <p>Complete list of documents required for property purchase</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="book-open"></i>
+                    </div>
+                    <h3>Real Estate Terms</h3>
+                    <p>Understand important terminology used in property transactions</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Property Calculator Section -->
+        <section id="calculator-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Property Cost Calculator</h2>
+                    <p class="card-description">Calculate the total amount you'll need to pay including all charges and fees</p>
+                </div>
+                <div class="card-content">
+                    <form id="calculator-form" class="calculator-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="region">Region/State</label>
+                                <select id="region">
+                                   
+                                    <option value="maharashtra">Maharashtra</option>
+                                    <option value="gujrat">Gujrat</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="propertyType">Property Type</label>
+                                <select id="propertyType">
+                                    <option value="residential">Residential</option>
+                                    <option value="commercial">Commercial</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="area">Carpet Area (sq ft)</label>
+                                <input type="number" id="area" placeholder="Enter area" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pricePerSqFt">Price per Sq Ft (₹)</label>
+                                <input type="number" id="pricePerSqFt" placeholder="Enter price per sq ft" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="stampDuty">Stamp Duty (%)</label>
+                                <input type="number" id="stampDuty" step="0.1" value="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="registrationFee">Registration Fee (%)</label>
+                                <input type="number" id="registrationFee" step="0.1" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="brokerage">Brokerage (%)</label>
+                                <input type="number" id="brokerage" step="0.1" value="2" required>
+                            </div>
+                        </div>
+
+
+                       
+
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i data-lucide="calculator"></i>
+                            Calculate Total Payable Amount
+                        </button>
+                    </form>
+
+
+                    <div id="calculator-results" class="results-container" style="display: none;">
+                        <h3>Cost Breakdown</h3>
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-tbody"></tbody>
+                        </table>
+                        <div class="chart-container">
+                            <canvas id="calculator-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- EMI Calculator Section -->
+        <section id="emi-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Loan EMI Calculator</h2>
+                    <p class="card-description">Calculate your monthly loan payment and total interest</p>
+                </div>
+                <div class="card-content">
+                    <form id="emi-form" class="calculator-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="loanAmount">Loan Amount (₹)</label>
+                                <input type="number" id="loanAmount" placeholder="Enter loan amount" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="interestRate">Annual Interest Rate (%)</label>
+                                <input type="number" id="interestRate" step="0.1" placeholder="Enter interest rate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tenure">Loan Tenure (Years)</label>
+                                <input type="number" id="tenure" placeholder="Enter tenure in years" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i data-lucide="calculator"></i>
+                            Calculate EMI
+                        </button>
+                    </form>
+
+
+                    <div id="emi-results" class="results-container" style="display: none;">
+                        <h3>EMI Summary</h3>
+                        <div class="emi-summary">
+                            <div class="emi-card">
+                                <div class="emi-label">Monthly EMI</div>
+                                <div class="emi-value" id="emi-monthly">₹0</div>
+                            </div>
+                            <div class="emi-card">
+                                <div class="emi-label">Total Payable</div>
+                                <div class="emi-value" id="emi-total">₹0</div>
+                            </div>
+                            <div class="emi-card">
+                                <div class="emi-label">Total Interest</div>
+                                <div class="emi-value" id="emi-interest">₹0</div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="emi-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Documents Section -->
+        <section id="documents-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Essential Documents for Property Buyers</h2>
+                    <p class="card-description">Important documents you need when purchasing property</p>
+                </div>
+                <div class="card-content">
+                    <div class="documents-grid" id="documents-list"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Terms Section -->
+        <section id="terms-section" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Important Real Estate Terminology</h2>
+                    <p class="card-description">Key terms and concepts explained simply</p>
+                </div>
+                <div class="card-content">
+                    <div class="terms-grid" id="terms-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Property Cost Calculator. All rights reserved.</p>
+    </footer>
+
+
+    <script>
+        // Initialize  Icons
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initializeApp();
+        });
+
+
+        // Navigation System
+        function initializeApp() {
+            setupNavigation();
+            setupCalculator();
+            setupEMICalculator();
+            loadDocuments();
+            loadTerms();
+            setupPriceCalculation();
+        }
+
+
+        function setupNavigation() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const navigateButtons = document.querySelectorAll('[data-navigate]');
+           
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const section = button.getAttribute('data-section');
+                    showSection(section);
+                });
+            });
+
+
+            navigateButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const section = button.getAttribute('data-navigate');
+                    showSection(section);
+                });
+            });
+        }
+
+
+        function showSection(sectionName) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+           
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+           
+            const section = document.getElementById(`${sectionName}-section`);
+            if (section) {
+                section.classList.add('active');
+            }
+           
+            const activeBtn = document.querySelector(`[data-section="${sectionName}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+           
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+
+        // Setup price calculation display
+        function setupPriceCalculation() {
+            const areaInput = document.getElementById('area');
+            const pricePerSqFtInput = document.getElementById('pricePerSqFt');
+           
+            function updatePropertyPrice() {
+                const area = parseFloat(areaInput.value) || 0;
+                const pricePerSqFt = parseFloat(pricePerSqFtInput.value) || 0;
+                const totalPrice = area * pricePerSqFt;
+               
+                if (area > 0 && pricePerSqFt > 0) {
+                    document.getElementById('calculated-property-price').style.display = 'block';
+                    document.getElementById('display-property-price').textContent = '₹' + formatNumber(totalPrice);
+                } else {
+                    document.getElementById('calculated-property-price').style.display = 'none';
+                }
+            }
+           
+            areaInput.addEventListener('input', updatePropertyPrice);
+            pricePerSqFtInput.addEventListener('input', updatePropertyPrice);
+        }
+
+
+        // Property Calculator
+        let calculatorChart = null;
+
+
+        function setupCalculator() {
+            const form = document.getElementById('calculator-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                calculatePropertyCost();
+            });
+        }
+
+
+        function calculatePropertyCost() {
+            const area = parseFloat(document.getElementById('area').value) || 0;
+            const pricePerSqFt = parseFloat(document.getElementById('pricePerSqFt').value) || 0;
+            const price = area * pricePerSqFt;
+           
+            const stampDuty = parseFloat(document.getElementById('stampDuty').value) || 0;
+            const registrationFee = parseFloat(document.getElementById('registrationFee').value) || 0;
+            const brokerage = parseFloat(document.getElementById('brokerage').value) || 0;
+
+
+            const stampDutyAmount = (price * stampDuty) / 100;
+            const registrationAmount = (price * registrationFee) / 100;
+            const brokerageAmount = (price * brokerage) / 100;
+            const totalAmount = price + stampDutyAmount + registrationAmount + brokerageAmount;
+
+
+            displayCalculatorResults({
+                propertyPrice: price,
+                stampDuty: stampDutyAmount,
+                registration: registrationAmount,
+                brokerage: brokerageAmount,
+                total: totalAmount
+            });
+        }
+
+
+        function displayCalculatorResults(results) {
+            const tbody = document.getElementById('results-tbody');
+            tbody.innerHTML = `
+                <tr>
+                    <td>Property Price (${document.getElementById('area').value} sq ft × ₹${formatNumber(parseFloat(document.getElementById('pricePerSqFt').value))})</td>
+                    <td>₹${formatNumber(results.propertyPrice)}</td>
+                </tr>
+                <tr>
+                    <td>Stamp Duty</td>
+                    <td>₹${formatNumber(results.stampDuty)}</td>
+                </tr>
+                <tr>
+                    <td>Registration Fee</td>
+                    <td>₹${formatNumber(results.registration)}</td>
+                </tr>
+                <tr>
+                    <td>Brokerage</td>
+                    <td>₹${formatNumber(results.brokerage)}</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Payable Amount</strong></td>
+                    <td><strong>₹${formatNumber(results.total)}</strong></td>
+                </tr>
+            `;
+
+
+            document.getElementById('calculator-results').style.display = 'block';
+
+
+            const ctx = document.getElementById('calculator-chart').getContext('2d');
+           
+            if (calculatorChart) {
+                calculatorChart.destroy();
+            }
+
+
+            calculatorChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Property Price', 'Stamp Duty', 'Registration', 'Brokerage'],
+                    datasets: [{
+                        data: [
+                            results.propertyPrice,
+                            results.stampDuty,
+                            results.registration,
+                            results.brokerage
+                        ],
+                        backgroundColor: [
+                            'hsl(192, 100%, 28%)',
+                            'hsl(17, 88%, 55%)',
+                            'hsl(302, 61%, 27%)',
+                            'hsl(28, 100%, 56%)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ₹' + formatNumber(context.parsed);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+
+        // EMI Calculator
+        let emiChart = null;
+
+
+        function setupEMICalculator() {
+            const form = document.getElementById('emi-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                calculateEMI();
+            });
+        }
+
+
+        function calculateEMI() {
+            const loanAmount = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const interestRate = parseFloat(document.getElementById('interestRate').value) || 0;
+            const tenure = parseFloat(document.getElementById('tenure').value) || 0;
+
+
+            const monthlyRate = interestRate / 12 / 100;
+            const months = tenure * 12;
+
+
+            let emi = 0;
+            if (monthlyRate > 0) {
+                emi = loanAmount * monthlyRate * Math.pow(1 + monthlyRate, months) /
+                      (Math.pow(1 + monthlyRate, months) - 1);
+            } else {
+                emi = loanAmount / months;
+            }
+
+
+            const totalAmount = emi * months;
+            const totalInterest = totalAmount - loanAmount;
+
+
+            displayEMIResults({
+                emi: emi,
+                total: totalAmount,
+                interest: totalInterest,
+                principal: loanAmount
+            });
+        }
+
+
+        function displayEMIResults(results) {
+            document.getElementById('emi-monthly').textContent = '₹' + formatNumber(results.emi);
+            document.getElementById('emi-total').textContent = '₹' + formatNumber(results.total);
+            document.getElementById('emi-interest').textContent = '₹' + formatNumber(results.interest);
+
+
+            document.getElementById('emi-results').style.display = 'block';
+
+
+            const ctx = document.getElementById('emi-chart').getContext('2d');
+           
+            if (emiChart) {
+                emiChart.destroy();
+            }
+
+
+            emiChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Principal Amount', 'Total Interest'],
+                    datasets: [{
+                        data: [results.principal, results.interest],
+                        backgroundColor: [
+                            'hsl(192, 100%, 28%)',
+                            'hsl(17, 88%, 55%)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ₹' + formatNumber(context.parsed);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+
+        // Load Documents
+        function loadDocuments() {
+            const documents = [
+                { title: "Sale Deed", description: "Final ownership transfer document." },
+                { title: "Sell Agreement", description: "Terms agreed between buyer & seller." },
+                { title: "Encumbrance Certificate", description: "Confirms no legal or monetary claims." },
+                { title: "RERA Registration Certificate", description: "Ensures project is registered with RERA." },
+                { title: "Allotment Letter", description: "Ensures that property bought is allocated to buyer." },
+                { title: "Possession Certificate", description: "Confirms handover of Property from seller to buyer." },
+                { title: "Completion Certificate", description: "Confirms that the building is legally completed." },
+                { title: "Occupancy Certificate", description: "Permits living in the building." },
+                { title: "Katha Certificate", description: "Establish a legal status of the property." },
+                { title: "Approved Building Plan", description: "Blue Print of the building approved by planning authority." },
+                { title: "NOC from Society/Builder", description: "Required for resale." },
+                { title: "Property Tax Receipts", description: "Confirms payment history." },
+                { title: "Bank Loan Sanction Letter", description: "If buying through a loan." },
+                { title: "Identity & Address Proof", description: "PAN, Aadhaar, Passport, current Light Bill." }
+            ];
+
+
+            const container = document.getElementById('documents-list');
+            container.innerHTML = documents.map(doc => `
+                <div class="document-item">
+                    <div class="document-icon">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <div class="document-content">
+                        <div class="document-title">${doc.title}</div>
+                        <div class="document-description">${doc.description}</div>
+                    </div>
+                </div>
+            `).join('');
+           
+            lucide.createIcons();
+        }
+
+
+        // Load Terms
+        function loadTerms() {
+            const terms = [
+                { title: "Carpet Area", description: "The actual usable area within the four walls of a flat. It excludes balconies, walls, common areas, and shafts. It represents the real living space available for use." },
+                { title: "Built-Up Area", description: "Carpet area plus thickness of walls and utility areas such as balconies. Usually 15–20% more than carpet area, used by builders for pricing." },
+                { title: "Super Built-Up Area", description: "Built-up area plus proportionate share of common spaces like lobby, lifts, clubhouse, and corridors. This is commonly used to calculate saleable area." },
+                { title: "RERA Carpet Area", description: "Defined legally under RERA, including net usable floor area plus internal walls. Offers standardization so builders cannot inflate area artificially." },
+                { title: "Stamp Duty", description: "Government tax for validating property registration. Charged as a percentage of agreement value, it legally records ownership rights." },
+                { title: "Registration Fees", description: "Type of fees for officially registering the property in government records. This gives legal proof of ownership and prevents future disputes." },
+                { title: "Brokerage", description: "Fee paid to real estate agents for facilitating the deal. Charged as percentage or flat amount, covering service and negotiation costs." },
+                { title: "Encumbrance Certificate (EC)", description: "Confirms the property is free from legal disputes, mortgages, or loans. Critical document required for home loan approval." },
+                { title: "Occupancy Certificate (OC)", description: "Issued by government authorities confirming the building is safe for living and follows approved construction guidelines." },
+                { title: "Completion Certificate (CC)", description: "Confirms the project is constructed as per approved plans and regulations. The development body inspects and issues the completion certificate." },
+                { title: "Sale Deed", description: "Final legal document transferring ownership from seller to buyer. Must be registered to be legally valid and agreed by both parties." },
+                { title: "Home Loan Sanction Letter", description: "Issued by the bank stating approved loan amount, interest rate, tenure, and EMI. Essential for financing property purchase." },
+                { title: "Property Tax", description: "Annual tax paid to municipal authorities for maintenance and civic services. Important to verify before purchasing." },
+                { title: "Allotment Letter", description: "Issued by builder confirming allotment of a flat and payment schedule. Useful for applying for loans." },
+                { title: "NOC (No Objection Certificate)", description: "Document required from builder/society confirming there are no restrictions, enabling smooth property transfer, sale and mortgages." }
+            ];
+
+
+            const container = document.getElementById('terms-list');
+            container.innerHTML = terms.map(term => `
+                <div class="term-item">
+                    <div class="term-icon">
+                        <i data-lucide="book-open"></i>
+                    </div>
+                    <div class="term-content">
+                        <div class="term-title">${term.title}</div>
+                        <div class="term-description">${term.description}</div>
+                    </div>
+                </div>
+            `).join('');
+           
+            lucide.createIcons();
+        }
+
+
+        // Utility Functions
+        function formatNumber(num) {
+            return new Intl.NumberFormat('en-IN', {
+                maximumFractionDigits: 0
+            }).format(num);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
